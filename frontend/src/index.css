@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+    --bg-base: #FFFDF8;
+    --bg-alt: #F9F9FB;
+    --text-primary: #1E1E24;
+    --text-secondary: #686873;
+    --shopee: #EE4D2D;
+    --shopee-dark: #D74226;
+    --peach: #FFB6A3;
+    --lavender: #D6CDEA;
+    --border: #E5E5E8;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--text-primary);
+    background: var(--bg-base);
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Nunito', 'DM Sans', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Custom utilities */
+.shimmer {
+    background: linear-gradient(90deg, #f3f3f5 0%, #e9e9ee 50%, #f3f3f5 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+}
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+.bg-grain {
+    background-image: radial-gradient(circle at 10% 20%, rgba(255,182,163,0.18) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(214,205,234,0.22) 0%, transparent 40%);
+}
+
+.btn-shopee {
+    background: var(--shopee);
+    color: #fff;
+    transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+.btn-shopee:hover { background: var(--shopee-dark); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(238,77,45,0.25); }
+.btn-shopee:active { transform: scale(0.98); }
+
+.card-product { transition: transform 280ms ease, box-shadow 280ms ease; }
+.card-product:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.card-product:hover .product-img { transform: scale(1.05); }
+.product-img { transition: transform 320ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
